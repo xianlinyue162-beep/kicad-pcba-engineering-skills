@@ -1,0 +1,19 @@
+# Generated KiCad and release outputs
+reports/
+outputs/
+gerbers/
+drill/
+*.zip
+*.log
+*.pdf
+
+# Local agent/runtime state
+.codex/
+.codegraph/
+
+# OS/editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak

@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad PCBA Suite"
+  short_description: "KiCad PCBA 全流程工程总入口与子技能路由器"
+  default_prompt: "Use $kicad-pcba-engineering-suite to route this KiCad task and call the relevant sub-skills."
