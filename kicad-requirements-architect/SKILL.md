@@ -34,15 +34,11 @@ description: "触发：用户要把产品想法、模块需求或接口需求转
 6. 建待确认 datasheet 列表和验收标准。
 7. 输出下一步路由：原理图、库、PCB、高速/电源审查或发布 Skill。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/official-getting-started/getting_started_in_kicad_10.0.pdf`
-- `docs/fab-house-rules/README.md`
-- `docs/fab-house-rules/jlcpcb/pcb_capabilities.md`
-- `docs/fabrication-outputs/README.md`
-- `examples/golden-pcba-projects/PROJECT_INDEX.md`
-- `official-libs/kicad-templates/`
-- `references/requirements-checklist.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按任务选择 KiCad 官方文档、目标板厂实时规则和器件厂商资料。
+- 读取 `references/requirements-checklist.md`。
+- 项目本地证据至少包括用户需求、关键 datasheet/MPN、机械约束、目标板厂/装配方式和验收标准；不存在的资料标记为待确认。
 
 ## 输出格式
 

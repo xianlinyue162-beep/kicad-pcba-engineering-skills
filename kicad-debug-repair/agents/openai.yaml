@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Debug Repair"
+  short_description: "Repair KiCad projects from ERC, DRC, and log evidence"
+  default_prompt: "Use $kicad-debug-repair to diagnose this report and make the smallest sourced repair."

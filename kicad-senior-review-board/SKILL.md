@@ -29,26 +29,20 @@ description: "触发：用户要求最终高级工程评审、上传 PCBA 前决
 2. 检查资料完整性和证据来源。
 3. 审查 ERC/DRC error/warning、BOM/CPL、Gerber/Drill、assembly notes 和 README。
 4. 汇总 blocking issues、风险和必须修复项。
-5. 给出 Executive decision：`PASS`、`PASS_WITH_CONDITIONS` 或 `FAIL`。
+5. 按 `references/senior-review-rules.md` 的优先级给出 Executive decision：`PASS`、`PASS_WITH_CONDITIONS`、`FAIL` 或 `NOT_READY_FOR_PCBA_UPLOAD`。
 6. 输出精确复测命令和 READY_FOR_PCBA_UPLOAD checklist。
 
-## 必查资料路径
+## 证据入口
 
-- `.agents/skills/kicad-requirements-architect/SKILL.md`
-- `.agents/skills/kicad-schematic-engineer/SKILL.md`
-- `.agents/skills/kicad-pcb-layout-engineer/SKILL.md`
-- `.agents/skills/kicad-library-engineer/SKILL.md`
-- `.agents/skills/kicad-pcba-release-engineer/SKILL.md`
-- `.agents/skills/kicad-cli-automation/SKILL.md`
-- `.agents/skills/kicad-debug-repair/SKILL.md`
-- `.agents/skills/kicad-high-speed-and-power-review/SKILL.md`
-- `references/senior-review-rules.md`
+- 从当前 Skill 目录解析 sibling Skill：`../kicad-requirements-architect/SKILL.md`、`../kicad-schematic-engineer/SKILL.md`、`../kicad-pcb-layout-engineer/SKILL.md`、`../kicad-library-engineer/SKILL.md`、`../kicad-pcba-release-engineer/SKILL.md`、`../kicad-cli-automation/SKILL.md`、`../kicad-debug-repair/SKILL.md`、`../kicad-high-speed-and-power-review/SKILL.md`。
+- 读取 `../kicad-pcba-engineering-suite/references/source-map.md` 和 `references/senior-review-rules.md`。
+- 以当前项目文件、报告、制造输出、datasheet、板厂/装配规则和用户验收标准为最终证据；路径不存在时不得假设仓库另有资料。
 
 ## 输出格式
 
 必须使用固定结构：
 
-- Executive decision：PASS / PASS_WITH_CONDITIONS / FAIL
+- Executive decision：PASS / PASS_WITH_CONDITIONS / FAIL / NOT_READY_FOR_PCBA_UPLOAD
 - Blocking issues
 - Electrical risks
 - Manufacturing risks
@@ -61,7 +55,8 @@ description: "触发：用户要求最终高级工程评审、上传 PCBA 前决
 
 ## 禁止事项
 
-- 禁止在缺少 ERC/DRC 或存在 error 时给 PASS。
+- 禁止在缺少 ERC/DRC 时给 PASS；此类证据不足应使用 `NOT_READY_FOR_PCBA_UPLOAD`，而不是假装已证明工程失败。
+- 禁止在已有证据显示 ERC/DRC error 或其他工程违规时使用 `NOT_READY_FOR_PCBA_UPLOAD` 掩盖 `FAIL`。
 - 禁止把 `PASS_WITH_CONDITIONS` 写成 READY_FOR_PCBA_UPLOAD。
 - 禁止替代 datasheet、DFM、装配预览和人工极性/旋转检查。
 - 禁止在最终评审中悄悄修改工程文件；如需修复，转交 `kicad-debug-repair`。
@@ -75,5 +70,5 @@ description: "触发：用户要求最终高级工程评审、上传 PCBA 前决
 
 ## 示例任务
 
-- “对这个 KiCad 工程做最终高级评审，给 PASS/PASS_WITH_CONDITIONS/FAIL。”
+- “对这个 KiCad 工程做最终高级评审，给四态结论并区分失败与证据不足。”
 - “检查这个制造包能不能标记 READY_FOR_PCBA_UPLOAD，并列阻塞项。”

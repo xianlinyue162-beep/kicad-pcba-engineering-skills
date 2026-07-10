@@ -34,14 +34,11 @@ description: "触发：用户要求创建、修改或审查 KiCad .kicad_sch 原
 6. 运行或要求运行 ERC；修改后给出复测命令。
 7. 按固定输出结构分类问题。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/official-schematic-editor/eeschema_10.0.pdf`
-- `docs/file-format-specs/sexpr-schematic.html`
-- `docs/file-format-specs/sexpr-intro.html`
-- `official-libs/kicad-symbols/`
-- `docs/klc-library-convention/klc-symbol.html`
-- `references/schematic-review-checklist.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按需打开 KiCad 原理图、文件格式、KLC 和官方符号库来源。
+- 读取 `references/schematic-review-checklist.md`。
+- 项目本地证据至少包括根原理图、ERC JSON、关键 datasheet/MPN、接口定义和已确认的符号/封装来源。
 
 ## 输出格式
 

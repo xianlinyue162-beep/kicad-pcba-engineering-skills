@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Senior Review Board"
+  short_description: "Issue evidence-based final PCBA review decisions"
+  default_prompt: "Use $kicad-senior-review-board to issue a four-state final review and readiness decision."

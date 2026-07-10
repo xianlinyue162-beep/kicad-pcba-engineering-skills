@@ -1,0 +1,29 @@
+name: Validate skills
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill packaging and links
+        run: python tests/validate_repo.py
+
+      - name: Run PowerShell unit tests
+        shell: pwsh
+        run: ./tests/run-tests.ps1

@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad CLI Automation"
+  short_description: "Run repeatable KiCad 10 checks and validated exports"
+  default_prompt: "Use $kicad-cli-automation to run the official CLI checks and validate manufacturing outputs."

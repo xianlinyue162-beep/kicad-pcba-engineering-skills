@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Library Engineer"
+  short_description: "Build and verify KiCad symbols and footprints"
+  default_prompt: "Use $kicad-library-engineer to verify this symbol or footprint against its datasheet."

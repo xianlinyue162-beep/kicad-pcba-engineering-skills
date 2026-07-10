@@ -28,20 +28,17 @@ description: "触发：用户要把 KiCad 工程整理成可上传 PCBA 制造�
 
 1. 运行 ERC 和 DRC；DRC 必须包含 schematic parity。
 2. 若存在 ERC error 或 DRC error，停止 READY 结论，转交 `kicad-debug-repair`。
-3. 导出 schematic PDF、BOM、CPL/positions、Gerber、Drill。
+3. 绑定 release variant、DNP 策略、装配供应商和料号字段，再导出 schematic PDF、BOM、CPL/positions、Gerber、Drill。
 4. 生成 assembly notes、README、版本号和制造检查清单。
-5. 检查 BOM/CPL 一致性、DNP、装配面、极性、旋转、连接器方向和机械风险。
+5. 检查 manifest/hash、Gerber 必需层、Drill、BOM/CPL 完整位号集合、DNP、装配面、极性、旋转、连接器方向和机械风险。供应商格式转换只证明 schema，不证明上传接受。
 6. 输出 `READY_FOR_PCBA_UPLOAD` checklist；未满足项必须保持未勾选。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/fabrication-outputs/README.md`
-- `docs/official-cli/cli_10.0.pdf`
-- `docs/fab-house-rules/README.md`
-- `docs/fab-house-rules/jlcpcb/pcba_bom_cpl.md`
-- `docs/fab-house-rules/jlcpcb/pcb_capabilities.md`
-- `.agents/skills/kicad-cli-automation/scripts/run-kicad-check.ps1`
-- `references/pcba-release-checklist.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按需打开 KiCad CLI、制造输出和目标供应商实时规则。
+- 使用 sibling Skill 中的 `../kicad-cli-automation/scripts/run-kicad-check.ps1`，不要假设当前工作目录存在 `.agents/skills/`。
+- 读取 `references/pcba-release-checklist.md`。
+- 项目本地证据至少包括 ERC/DRC JSON、输出 manifest、BOM/CPL、装配说明、版本、关键 datasheet 和下单参数记录。
 
 ## 输出格式
 
@@ -68,7 +65,7 @@ description: "触发：用户要把 KiCad 工程整理成可上传 PCBA 制造�
 - 必须生成或要求生成：Gerber、Drill、BOM、CPL/positions、schematic PDF、assembly notes、README 和版本号。
 - 所有 error 为 0；warning 必须审查并说明是否接受。
 - BOM 与 CPL 位号一致，DNP 和手焊件策略一致。
-- 发布结论必须区分 READY、PASS_WITH_CONDITIONS 和 FAIL。
+- 发布结论必须区分 `PASS`、`PASS_WITH_CONDITIONS`、`FAIL` 和 `NOT_READY_FOR_PCBA_UPLOAD`；READY 仅可附着于完整 `PASS`。
 
 ## 示例任务
 

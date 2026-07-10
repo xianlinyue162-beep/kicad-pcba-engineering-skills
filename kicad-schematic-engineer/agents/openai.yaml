@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Schematic Engineer"
+  short_description: "Create and review sourced KiCad schematics and ERC"
+  default_prompt: "Use $kicad-schematic-engineer to review this KiCad schematic and its ERC evidence."

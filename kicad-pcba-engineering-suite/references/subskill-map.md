@@ -27,4 +27,5 @@
 - 缺 datasheet、MPN、引脚定义或封装来源时，不能继续给确定性设计结论。
 - ERC/DRC error 存在时，必须先修复，不能发布。
 - warning 可以进入条件通过，但必须记录解释和复测命令。
+- 已有证据证明工程或制造违规时为 `FAIL`；只有关键证据/输出不完整且尚未证实违规时为 `NOT_READY_FOR_PCBA_UPLOAD`。
 - `READY_FOR_PCBA_UPLOAD` 只能由发布 Skill 和最终评审 Skill 在证据齐全时给出。

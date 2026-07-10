@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad PCB Layout Engineer"
+  short_description: "Review KiCad layout, routing, stackup, and DRC"
+  default_prompt: "Use $kicad-pcb-layout-engineer to review this PCB layout against its constraints and DRC."

@@ -33,14 +33,12 @@ description: "触发：用户要求审查 USB、晶振、开关电源、差分�
 6. 检查大电流、电机驱动、模拟前端的热、噪声、采样、Kelvin sense 和测试点。
 7. 输出确定结论、假设结论和待确认项。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/official-pcb-editor/pcbnew_10.0.pdf`
-- `docs/fab-house-rules/README.md`
-- `docs/fab-house-rules/jlcpcb/pcb_capabilities.md`
-- `examples/kicad-source/demos/DEMO_INDEX.md`
-- `examples/golden-pcba-projects/PROJECT_INDEX.md`
-- `references/high-speed-power-review.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，选择 KiCad PCB、目标板厂和器件厂商 application note/reference design。
+- 读取 `references/high-speed-power-review.md`。
+- 项目本地证据至少包括 PCB/原理图、stackup、阻抗或电流目标、关键器件 datasheet、制造能力记录和明确的网络范围。
+- demo 仅在用户提供确切路径/版本后作为次要学习证据，不得替代 datasheet、计算或仿真。
 
 ## 输出格式
 

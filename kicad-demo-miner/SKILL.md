@@ -8,7 +8,7 @@ description: "触发：用户要从 KiCad 官方 demos 或 golden PCBA projects 
 ## 触发条件
 
 - 用户要求学习官方 demo 的原理图结构、PCB 结构或制造输出组织。
-- 用户要对 `examples/kicad-source/demos/` 或 `examples/golden-pcba-projects/` 分类。
+- 用户提供官方 demo、已安装 demo、源码 checkout 或自有参考项目路径，并要求分类。
 - 用户想找可复用模板或反面案例。
 
 ## 不应触发的情况
@@ -20,25 +20,23 @@ description: "触发：用户要从 KiCad 官方 demos 或 golden PCBA projects 
 ## 输入要求
 
 - 目标学习方向：层级原理图、USB、PMIC、电源树、连接器、复杂板、高速接口、制造输出等。
-- 可选 demo 路径或项目名。
+- 必需的 demo/参考项目路径或可解析的官方来源；未提供且本机未发现时先停止 demo-specific 结论。
 - 学习输出粒度：分类、结构提炼、模板、反面案例或对照表。
 
 ## 工作流程
 
-1. 读取 demo 索引和 golden 项目索引。
+1. 通过用户输入、已安装 KiCad demos 或官方源码 checkout 绑定确切路径和版本。
 2. 按项目规模、接口类型、层级结构、库用法、制造输出和风险分类。
 3. 提炼适合学习的原理图结构。
 4. 提炼适合学习的 PCB 结构。
 5. 标出反面案例或不应直接复用的地方。
 6. 给出可复用模板，但必须写适用边界。
 
-## 必查资料路径
+## 证据入口
 
-- `examples/kicad-source/demos/DEMO_INDEX.md`
-- `examples/golden-pcba-projects/PROJECT_INDEX.md`
-- `examples/kicad-source/demos/`
-- `docs/official-getting-started/getting_started_in_kicad_10.0.pdf`
-- `references/demo-mining-rules.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，使用其中的官方 demos 来源和本地发现模式。
+- 读取 `references/demo-mining-rules.md`。
+- 记录每个 demo 的确切路径、来源 revision/KiCad 版本和项目文件；没有真实文件时不得生成项目级模式结论。
 
 ## 输出格式
 

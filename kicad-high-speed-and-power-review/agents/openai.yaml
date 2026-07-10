@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad High-Speed and Power Review"
+  short_description: "Review signal integrity, power, thermal, and return paths"
+  default_prompt: "Use $kicad-high-speed-and-power-review to review these critical nets with explicit evidence."

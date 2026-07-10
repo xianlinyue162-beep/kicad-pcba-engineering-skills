@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Demo Miner"
+  short_description: "Extract bounded patterns from real KiCad demo projects"
+  default_prompt: "Use $kicad-demo-miner to analyze this exact KiCad demo path and state reuse boundaries."

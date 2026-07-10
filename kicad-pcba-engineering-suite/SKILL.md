@@ -23,6 +23,8 @@ description: "KiCad 10.x PCBA 工程总入口，用于一键选择并路由/综�
 <home>/.codex/skills/
 ```
 
+所有 sibling Skill 和 reference 路径都从当前 `SKILL.md` 所在目录解析，不依赖调用时的工作目录。工程证据先从 `references/source-map.md` 选择官方来源，再叠加当前项目的 datasheet、板厂规则、报告和用户输入。
+
 ## 路由规则
 
 按用户意图选择子 Skill：
@@ -38,9 +40,9 @@ description: "KiCad 10.x PCBA 工程总入口，用于一键选择并路由/综�
 | 官方 demo 学习、分类、模板、反面案例 | `kicad-demo-miner` |
 | 修复 ERC/DRC/封装/库路径/格式问题 | `kicad-debug-repair` |
 | USB、晶振、开关电源、差分对、大电流、电机驱动、模拟前端 | `kicad-high-speed-and-power-review` |
-| 最终高级评审、PASS/FAIL、READY_FOR_PCBA_UPLOAD | `kicad-senior-review-board` |
+| 最终高级评审、四态结论、READY_FOR_PCBA_UPLOAD | `kicad-senior-review-board` |
 
-详细映射见 `references/subskill-map.md`。
+详细映射见 `references/subskill-map.md`；工程来源入口见 `references/source-map.md`。
 
 ## 全流程模式
 
@@ -55,7 +57,7 @@ description: "KiCad 10.x PCBA 工程总入口，用于一键选择并路由/综�
 7. 对 USB/电源/高速/大电流/模拟风险，用 `kicad-high-speed-and-power-review` 专项审查。
 8. 若用户要学习模式或模板，用 `kicad-demo-miner` 对照 demo。
 9. 用 `kicad-pcba-release-engineer` 整理制造输出。
-10. 用 `kicad-senior-review-board` 给最终 PASS / PASS_WITH_CONDITIONS / FAIL。
+10. 用 `kicad-senior-review-board` 给最终 PASS / PASS_WITH_CONDITIONS / FAIL / NOT_READY_FOR_PCBA_UPLOAD。
 
 ## 使用纪律
 
@@ -63,6 +65,7 @@ description: "KiCad 10.x PCBA 工程总入口，用于一键选择并路由/综�
 - 不伪造 datasheet、MPN、封装、引脚定义或板厂规则。
 - 修改 KiCad 文件后必须运行或给出 ERC/DRC/kicad-cli 复测命令。
 - 存在 ERC error 或 DRC error 时，不得标记 `READY_FOR_PCBA_UPLOAD`。
+- 缺少关键证据但未证实违规时使用 `NOT_READY_FOR_PCBA_UPLOAD`；不要把证据不足误写为 `FAIL`。
 - 不把官方 demo 当成无条件最佳实践。
 
 ## 输出方式

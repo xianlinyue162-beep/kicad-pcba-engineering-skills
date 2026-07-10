@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad PCBA Release Engineer"
+  short_description: "Validate manufacturing outputs and PCBA readiness"
+  default_prompt: "Use $kicad-pcba-release-engineer to validate this release package and upload readiness."

@@ -33,15 +33,12 @@ description: "触发：用户要求创建或审查 KiCad symbol、footprint、�
 5. 检查 3D 模型策略：官方模型、厂商 STEP、项目局部模型或缺失说明。
 6. 用 KLC 和 datasheet 对照输出问题与修正建议。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/klc-library-convention/klc-index.html`
-- `docs/klc-library-convention/klc-symbol.html`
-- `docs/klc-library-convention/klc-footprint.html`
-- `docs/file-format-specs/sexpr-intro.html`
-- `official-libs/kicad-symbols/`
-- `official-libs/kicad-footprints/`
-- `references/library-klc-checklist.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按需打开 KLC、文件格式和官方库来源。
+- 读取 `references/library-klc-checklist.md`。
+- 明确本次是“官方库贡献模式”还是“项目私有库模式”；KLC 是前者的强约束，后者仍以 datasheet、装配工艺和项目规范为准。
+- 项目本地证据至少包括精确 datasheet/MPN、封装图、推荐 land pattern、3D 模型来源和库表。
 
 ## 输出格式
 

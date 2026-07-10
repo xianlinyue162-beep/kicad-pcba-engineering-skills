@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad Requirements Architect"
+  short_description: "Turn product needs into testable PCBA specifications"
+  default_prompt: "Use $kicad-requirements-architect to turn this board idea into a sourced PCBA specification."

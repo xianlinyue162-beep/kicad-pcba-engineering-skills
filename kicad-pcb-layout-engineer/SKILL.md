@@ -35,15 +35,11 @@ description: "触发：用户要求创建、修改或审查 KiCad .kicad_pcb 布
 6. 运行或要求运行 DRC，并启用 schematic parity (原理图一致性检查)。
 7. 输出问题分类和复测命令。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/official-pcb-editor/pcbnew_10.0.pdf`
-- `docs/file-format-specs/sexpr-pcb.html`
-- `docs/klc-library-convention/klc-footprint.html`
-- `docs/fab-house-rules/README.md`
-- `docs/fab-house-rules/jlcpcb/pcb_capabilities.md`
-- `docs/fab-house-rules/jlcpcb/safe_2layer_4layer_rules.md`
-- `references/pcb-layout-checklist.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按需打开 KiCad PCB、文件格式、KLC 和目标板厂实时规则。
+- 读取 `references/pcb-layout-checklist.md`。
+- 项目本地证据至少包括 PCB/原理图、DRC JSON、stackup、机械约束、关键网络要求和下单时有效的制造能力记录。
 
 ## 输出格式
 

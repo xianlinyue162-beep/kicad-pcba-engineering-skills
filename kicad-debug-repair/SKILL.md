@@ -33,15 +33,11 @@ description: "触发：用户要求修复 KiCad 工程中的 ERC/DRC、封装、
 5. 修改后运行或给出复测命令。
 6. 输出根因、修改文件、修改原因、剩余风险和复测命令。
 
-## 必查资料路径
+## 证据入口
 
-- `docs/official-schematic-editor/eeschema_10.0.pdf`
-- `docs/official-pcb-editor/pcbnew_10.0.pdf`
-- `docs/official-cli/cli_10.0.pdf`
-- `docs/file-format-specs/sexpr-schematic.html`
-- `docs/file-format-specs/sexpr-pcb.html`
-- `.agents/skills/kicad-cli-automation/scripts/run-kicad-check.ps1`
-- `references/debug-repair-playbook.md`
+- 从当前 Skill 目录解析并读取 `../kicad-pcba-engineering-suite/references/source-map.md`，按错误类型选择 KiCad 原理图、PCB、CLI 或文件格式文档。
+- 使用 sibling Skill 中的 `../kicad-cli-automation/scripts/run-kicad-check.ps1` 复测，不要假设当前工作目录存在 `.agents/skills/`。
+- 读取 `references/debug-repair-playbook.md`，并绑定当前项目报告、日志、datasheet 和允许修改范围。
 
 ## 输出格式
 
